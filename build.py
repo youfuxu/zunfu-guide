@@ -9,7 +9,7 @@ import html
 import markdown
 from pathlib import Path
 
-ROOT = Path(r"C:\u\zunfu-guide")
+ROOT = Path(r"C:\Users\youfu\zunfu-guide")
 SRC = ROOT / "content"
 BRAND = "尊福祭祀商行"
 TAGLINE = "大型儀式供品 · 廟會出陣 · 精品紙紮"
@@ -24,15 +24,17 @@ ADDR = "嘉義縣水上鄉溪洲村外溪洲120-18號"
 
 # 分類：key → (顯示名, slug, 說明)
 CATS = {
+    "rili":      ("民俗日曆",     "rili",      "重要祭祀日期、拜法與供品準備時程——照著日曆拜不慌"),
     "zhushou":   ("神明祝壽供品", "zhushou",   "祝壽塔、米塔、香塔——為神明壽誕準備莊重的供品"),
     "zhongyuan": ("中元普渡",     "zhongyuan", "農曆七月普渡供品與精品紙紮的準備指南"),
     "miaohui":   ("廟會慶典",     "miaohui",   "廟會出陣、罐頭塔飲料塔——慶典排場一手包辦"),
     "liyi":      ("禮儀紙紮",     "liyi",      "蓮花塔、孝獅塔、金磚塔——莊重圓滿的禮儀紙紮"),
 }
-CAT_ORDER = ["zhushou", "zhongyuan", "miaohui", "liyi"]
+CAT_ORDER = ["rili", "zhushou", "zhongyuan", "miaohui", "liyi"]
 
 # 檔名 → 分類
 FILE_CAT = {
+    "baibai-calendar-2026h2": "rili",
     "shenming-zhushou-gongpin": "zhushou",
     "xiangta-size-guide": "zhushou",
     "zhongyuan-pudu-guide": "zhongyuan",
