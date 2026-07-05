@@ -35,6 +35,10 @@ CAT_ORDER = ["rili", "zhushou", "zhongyuan", "miaohui", "liyi"]
 # 檔名 → 分類
 FILE_CAT = {
     "baibai-calendar-2026h2": "rili",
+    "chongyang-jizu-gongpin": "rili",
+    "guiyue-baibai-zhunbei": "zhongyuan",
+    "shenming-shengdan-zhunbei": "zhushou",
+    "xie-pingan-guide": "miaohui",
     "shenming-zhushou-gongpin": "zhushou",
     "xiangta-size-guide": "zhushou",
     "zhongyuan-pudu-guide": "zhongyuan",
