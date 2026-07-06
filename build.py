@@ -9,16 +9,16 @@ import html
 import markdown
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\youfu\zunfu-guide")
+ROOT = Path(__file__).resolve().parent  # 機器無關：新舊電腦皆可直接執行
 SRC = ROOT / "content"
 BRAND = "尊福祭祀商行"
-TAGLINE = "大型儀式供品 · 廟會出陣 · 精品紙紮"
-SITE_DESC = "尊福祭祀商行——嘉義在地大型儀式供品專業供應商。祝壽塔、香塔、精品紙紮、罐頭塔與廟會出陣一手包辦，服務雲嘉南高屏全省配合。"
+TAGLINE = "大型儀式供品 · 祝壽香塔 · 精品紙紮"
+SITE_DESC = "尊福祭祀商行——嘉義在地大型儀式供品專業供應商。壽桃壽麵、祝壽香塔、精品紙紮、罐頭塔禮籃、花卉擺設，大小香塔皆自行製作，服務雲嘉南為主、全台可配送。"
 BASE = "https://youfuxu.github.io/zunfu-guide"
 
 # 聯絡資訊（真實，來自商品目錄）
 TEL1, TEL2 = "0981-118-308", "0912-753-700"
-LINE_URL = "https://line.me/ti/p/Axsh3-x874"
+LINE_URL = "https://line.me/R/ti/p/@269ogrwo"  # 官方帳號（2026-07 啟用，取代舊個人 LINE）
 WEB = "https://zun-fu.com/"
 ADDR = "嘉義縣水上鄉溪洲村外溪洲120-18號"
 
@@ -27,12 +27,12 @@ CATS = {
     "rili":      ("民俗日曆",     "rili",      "重要祭祀日期、拜法與供品準備時程——照著日曆拜不慌"),
     "zhushou":   ("神明祝壽供品", "zhushou",   "祝壽塔、米塔、香塔——為神明壽誕準備莊重的供品"),
     "zhongyuan": ("中元普渡",     "zhongyuan", "農曆七月普渡供品與精品紙紮的準備指南"),
-    "miaohui":   ("廟會慶典",     "miaohui",   "廟會出陣、罐頭塔飲料塔——慶典排場一手包辦"),
+    "miaohui":   ("廟會慶典",     "miaohui",   "罐頭塔、飲料塔與慶典供品——隆重排場一手備齊"),
     "liyi":      ("禮儀紙紮",     "liyi",      "蓮花塔、孝獅塔、金磚塔——莊重圓滿的禮儀紙紮"),
 }
 CAT_ORDER = ["rili", "zhushou", "zhongyuan", "miaohui", "liyi"]
 
-# 檔名 → 分類
+# 檔名 → 分類（miaohui-chuzhen-service 已移除：廟會出陣 2026-07 業主確認停業）
 FILE_CAT = {
     "baibai-calendar-2026h2": "rili",
     "chongyang-jizu-gongpin": "rili",
@@ -42,9 +42,11 @@ FILE_CAT = {
     "shenming-zhushou-gongpin": "zhushou",
     "xiangta-size-guide": "zhushou",
     "zhongyuan-pudu-guide": "zhongyuan",
-    "miaohui-chuzhen-service": "miaohui",
     "guantouta-yinliaota": "miaohui",
     "jingpin-zhizha-liyi": "liyi",
+    "jiayi-guantouta-dinggou": "miaohui",
+    "yunjianan-xiangta-dingzhi": "zhushou",
+    "yunjianan-shenming-shengdan": "zhushou",
 }
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -62,15 +64,15 @@ def topbar(prefix):
 
 
 def cta_block():
-    return (f'<div class="cta"><h3>需要大型供品或廟會出陣？歡迎洽詢</h3>'
-            f'<p>祝壽塔 · 香塔 · 精品紙紮 · 罐頭塔 · 廟會出陣，皆可客製，量大優惠。</p>'
+    return (f'<div class="cta"><h3>需要大型供品或祝壽香塔？歡迎洽詢</h3>'
+            f'<p>壽桃壽麵 · 祝壽香塔 · 精品紙紮 · 罐頭塔禮籃 · 花卉擺設，大小香塔皆自行製作，可客製。</p>'
             f'<div class="phones">'
             f'<a class="ph" href="tel:{TEL1.replace("-","")}">📞 {TEL1}<span class="who">徐小姐</span></a>'
             f'<a class="ph" href="tel:{TEL2.replace("-","")}">📞 {TEL2}<span class="who">徐先生</span></a>'
             f'</div>'
             f'<p>LINE：<a href="{LINE_URL}" target="_blank" rel="noopener">點此加入好友</a>'
             f'　|　官網：<a href="{WEB}" target="_blank" rel="noopener">zun-fu.com</a></p>'
-            f'<p style="font-size:15px;color:#FBE0C0;line-height:1.7">{ADDR}<br>服務範圍：嘉義、台南、雲林、彰化、高雄、屏東（全省配合）</p></div>')
+            f'<p style="font-size:15px;color:#FBE0C0;line-height:1.7">{ADDR}<br>服務範圍：以嘉義為據點，主要服務雲嘉南（另彰化、高雄、屏東），全台皆可配送到府（偏遠地區酌收運費）</p></div>')
 
 
 def footer():
