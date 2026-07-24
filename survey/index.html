@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>尊福祭祀商行｜陌生開發訪問調查系統</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7A120E">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --red:#B3261E; --deep:#7A120E; --darker:#5C0D0A; --orange:#E8590C; --gold:#C9A227; --goldlt:#E8C96A;
+  --cream:#FFF8EE; --paper:#FFF9EC; --ink:#3A2A20; --line:#E0C89A; --ok:#2E7D32;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);font-size:20px;line-height:1.75;
+  background-color:var(--deep);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23E8C96A' stroke-opacity='0.13' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 52c0-12 9-21 21-21s21 9 21 21M39 52c0-7 5-13 12-13s12 6 12 13M8 52h64'/%3E%3Cpath d='M96 128c0-9 7-16 16-16s16 7 16 16M112 128c0-5 4-9 9-9s9 4 9 9M88 128h50'/%3E%3Ccircle cx='128' cy='36' r='5'/%3E%3Ccircle cx='40' cy='120' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+header{
+  background:linear-gradient(160deg,var(--darker),var(--red) 60%,#9C2A12);color:#fff;padding:26px 16px 20px;text-align:center;
+  border-bottom:6px solid var(--gold);position:relative;box-shadow:0 4px 18px rgba(0,0,0,.4);
+}
+header::before,header::after{content:"🏮";font-size:44px;position:absolute;top:14px;animation:sway 3.5s ease-in-out infinite alternate}
+header::before{left:14px}
+header::after{right:14px;animation-delay:1.2s}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+header h1{font-size:31px;letter-spacing:3px;color:#FFE9A8;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+header .slog{display:inline-block;margin-top:8px;padding:4px 22px;border:1.5px solid var(--goldlt);border-radius:999px;color:#FFE9A8;font-size:19px;letter-spacing:4px}
+header p.links{font-size:18px;margin-top:10px}
+header a{color:#FFE9A8;text-decoration:none;margin:0 8px}
+nav{display:flex;flex-wrap:wrap;background:#FDF3DF;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:9;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+nav button{flex:1;min-width:120px;border:0;background:transparent;padding:16px 8px;font-size:21px;font-weight:700;color:var(--ink);cursor:pointer;border-bottom:5px solid transparent}
+nav button.on{color:var(--red);border-bottom-color:var(--red);background:#FBE6C8}
+main{max-width:880px;margin:0 auto;padding:24px 14px 90px}
+.card{
+  background:var(--paper);border:3px double var(--gold);border-radius:14px;padding:22px;margin-bottom:22px;
+  box-shadow:0 4px 16px rgba(0,0,0,.35);
+}
+.orn{text-align:center;color:var(--gold);font-size:20px;letter-spacing:6px;margin:2px 0 12px;user-select:none}
+h2{color:var(--deep);font-size:25px;margin-bottom:14px;border-left:8px solid var(--gold);padding-left:12px}
+h3{color:var(--red);font-size:22px;margin:14px 0 8px}
+label.f{display:block;font-weight:700;margin:14px 0 6px;font-size:21px}
+input[type=text],input[type=date],input[type=password],select,textarea{width:100%;padding:12px;font-size:20px;border:2px solid var(--line);border-radius:10px;background:#FFFDF8;font-family:inherit}
+textarea{min-height:90px}
+.seg{display:flex;gap:12px;flex-wrap:wrap}
+.seg label{flex:1;min-width:150px;border:2px solid var(--line);border-radius:12px;padding:16px;text-align:center;font-size:22px;font-weight:700;cursor:pointer;background:#fff}
+.seg input{display:none}
+.seg label.pick{border-color:var(--red);background:#FFF0E0;color:var(--red)}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:#FFFDF6}
+.q .qt{font-weight:700;font-size:21px;margin-bottom:10px}
+.opt{display:block;padding:10px 12px;margin:6px 0;border:2px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;font-size:20px}
+.opt.pick{border-color:var(--orange);background:#FFF3E4}
+.opt input{transform:scale(1.4);margin-right:10px;accent-color:var(--red)}
+button.big{display:block;width:100%;padding:18px;font-size:24px;font-weight:700;color:#FFE9A8;background:linear-gradient(135deg,var(--darker),var(--red));border:2px solid var(--gold);border-radius:14px;cursor:pointer;letter-spacing:3px}
+button.mid{padding:10px 18px;font-size:19px;font-weight:700;border:2px solid var(--red);color:var(--red);background:#fff;border-radius:10px;cursor:pointer;margin:4px}
+button.mid.warn{border-color:#8a8a8a;color:#666}
+button.mid.danger{border-color:#a00;background:#a00;color:#fff}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:14px 30px;border-radius:12px;font-size:22px;display:none;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.statgrid{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.stat{flex:1;min-width:150px;background:linear-gradient(135deg,#FFF3E4,#fff);border:2px solid var(--gold);border-radius:14px;padding:16px;text-align:center}
+.stat .n{font-size:40px;font-weight:900;color:var(--red)}
+.stat .t{font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:19px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:10px;text-align:center}
+th{background:#FBEEDC;color:var(--deep)}
+.bar{background:#F3E7D3;border-radius:8px;overflow:hidden;height:30px;margin:4px 0;position:relative}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:8px}
+.bar span{position:absolute;left:10px;top:0;line-height:30px;font-size:17px;font-weight:700;color:#4a3520;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+.rec{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:#fff;font-size:18px}
+.rec b{color:var(--red)}
+.tagP{background:#FFF0E0;color:var(--orange);padding:2px 10px;border-radius:8px;font-weight:700}
+.tagB{background:#EFE6FF;color:#5B3FA8;padding:2px 10px;border-radius:8px;font-weight:700}
+.hide{display:none}
+.adminq{border:1px dashed var(--gold);border-radius:10px;padding:12px;margin:10px 0;background:#FFFDF6;font-size:18px}
+.small{font-size:17px;color:#7a6a58}
+/* ── 公司資訊＋LINE QR 收尾區 ── */
+.company{
+  background:linear-gradient(170deg,#FFF6E2,#FBEACB);border:4px double var(--gold);border-radius:16px;
+  padding:26px 20px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+.company .brand{
+  display:inline-block;background:linear-gradient(135deg,var(--darker),var(--red));color:#FFE9A8;
+  font-size:32px;font-weight:900;letter-spacing:6px;padding:10px 34px;border-radius:14px;border:2px solid var(--goldlt);
+  box-shadow:0 3px 10px rgba(0,0,0,.3);
+}
+.company .slogan{color:var(--red);font-size:21px;letter-spacing:5px;font-weight:700;margin:12px 0 4px}
+.values{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.values span{background:var(--red);color:#FFE9A8;border-radius:999px;padding:6px 16px;font-size:18px;font-weight:700;letter-spacing:2px}
+.svc{max-width:520px;margin:14px auto;text-align:left;font-size:20px}
+.svc div{padding:4px 0}
+.svc b{color:var(--orange)}
+.qrbox{
+  display:inline-block;background:#fff;border:5px solid var(--gold);border-radius:18px;padding:18px 18px 10px;margin:14px 0 6px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.qrbox img{width:300px;max-width:78vw;height:auto;display:block;image-rendering:pixelated}
+.qrbox .qlabel{font-size:22px;font-weight:900;color:#06A94D;letter-spacing:2px;margin-top:8px}
+.scanCall{
+  font-size:26px;font-weight:900;color:var(--deep);letter-spacing:4px;margin-top:10px;
+}
+.lineid{font-size:20px;color:#555;margin-top:2px}
+.qrrow{display:flex;justify-content:center;align-items:stretch;gap:14px;flex-wrap:wrap;margin-top:18px}
+.qmini{background:#fff;border:4px solid var(--gold);border-radius:14px;padding:12px 12px 8px;width:206px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.qmini img{width:178px;max-width:100%;height:auto;display:block;margin:0 auto;image-rendering:pixelated}
+.qmini .t{font-size:20px;font-weight:900;color:var(--deep);margin-top:6px}
+.qmini .u{font-size:16px;color:#7a6a58;word-break:break-all;line-height:1.4}
+.qrrow-hint{margin-top:10px;font-size:18px;color:#6b5a48;letter-spacing:1px}
+@media print{nav,button.big,button.mid{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>尊福祭祀商行｜訪問調查系統</h1>
+  <div class="slog">誠心供奉・福澤綿長</div>
+  <p class="links">官網・Facebook・Google 地圖｜請掃描問卷底部 QR Code</p>
+</header>
+
+<nav>
+  <button class="on" data-v="survey" onclick="go('survey')">📝 問卷填寫</button>
+  <button data-v="stats" onclick="go('stats')">📊 統計分析</button>
+  <button data-v="list" onclick="go('list')">🗂️ 訪談紀錄</button>
+  <button data-v="admin" onclick="go('admin')">⚙️ 後台管理</button>
+</nav>
+
+<main>
+<!-- ══════════ 問卷填寫 ══════════ -->
+<section id="v-survey">
+  <div class="card">
+    <div class="orn">❖ ── ✦ ── ❖</div>
+    <h2>受訪者基本資料</h2>
+    <label class="f">受訪日期</label>
+    <input type="date" id="fDate">
+    <label class="f">客群類別（必選）</label>
+    <div class="seg" id="fGroup">
+      <label data-g="public" onclick="setGroup('public')"><input type="radio" name="grp">🧧 一般民眾</label>
+      <label data-g="peer" onclick="setGroup('peer')"><input type="radio" name="grp">🤝 同行業者</label>
+    </div>
+    <div class="row">
+      <div><label class="f">受訪地點／地區</label><input type="text" id="fArea" placeholder="例：北港朝天宮周邊"></div>
+      <div><label class="f">稱呼（選填）</label><input type="text" id="fName" placeholder="例：林大哥"></div>
+      <div><label class="f">聯絡方式（選填）</label><input type="text" id="fPhone" placeholder="電話或 LINE"></div>
+    </div>
+  </div>
+  <div class="card hide" id="qArea">
+    <div class="orn">❖ ── ✦ ── ❖</div>
+    <h2 id="qTitle">訪談題目</h2>
+    <div id="qList"></div>
+    <label class="f">訪談備註／其他觀察</label>
+    <textarea id="fNote" placeholder="現場氣氛、追問內容、後續跟進事項…"></textarea>
+    <br><button class="big" onclick="saveRecord()">💾 儲存這筆訪談</button>
+  </div>
+  <div class="card" id="qHint"><p style="font-size:21px">👆 請先選擇「一般民眾」或「同行業者」，系統會自動帶出對應題目。</p></div>
+
+  <!-- ══ 訪談收尾：公司資訊＋LINE QR ══ -->
+  <div class="company">
+    <div class="orn">🏮 ❖ ── 誠心送禮・祈福納祥・感恩神恩護佑 ── ❖ 🏮</div>
+    <div class="brand">尊福祭祀商行</div>
+    <div class="slogan">尊福同行・福運常在</div>
+    <div class="values">
+      <span>誠信服務</span><span>用心嚴選</span><span>傳統工藝</span><span>莊嚴體面</span>
+    </div>
+    <div class="svc">
+      <div><b>◆</b> 客製化祝壽壽桃、壽麵</div>
+      <div><b>◆</b> 精緻小香塔、祝壽米塔</div>
+      <div><b>◆</b> 大型祝壽禮籃、高腳花籃</div>
+      <div><b>◆</b> 祝壽禮盒、祝壽禮座　<b>｜提供全省配合｜</b></div>
+    </div>
+    <div class="scanCall">立即掃碼・預訂從速</div>
+    <div class="qrbox">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdQAAAHUCAIAAAAMRU47AAAJrklEQVR4nO3cwW0kuxVAUckQMCk5Egf5I3FKWpUzMAoYgveRfc5aaFazWhfc8H0/z/MFwF7/2rweAOIL0BBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgMDPzsX+/Pc/X5/q99//fE3y5l28eeZV73TV/nzy80x7pyf63fh/6uQLEBBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4Atw+2+HEGQhvrLoLv3MOwLR9njZPYNWchBPnY0xb69bfmJMvQEB8AQLiCxAQX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAYN9th2h3taXfYVz3PJ+/hqv2ZNpNh1TyKVfzG/j8nX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBcgcORsh0+26v7+m79ZdTd/58yBnfMEdpo2t4G/5+QLEBBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTMdjjMqpkMq+Y/rLJqJsPOmRWrnDhDg7/n5AsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBI6c7fDJ99NX3d/fOd9g5xyJT55vMG1mxa37vIqTL0BAfAEC4gsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQGDfbYdr99GlWzW3wOfd9zk7+T/+eky9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEPh+nqdYl9jOeQLT1nrj1lkK077XJ3PyBQiIL0BAfAEC4gsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAECR852OHFWwE5vvvuJswJ2vvedz7Pzc97YudZO0+ZaOPkCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBMQXICC+AIEjZzvcOgdgp50zB96YNpfg1u+104nzKH43NsHJFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUI/OxcbNrd8zd23j0/cZ9P3J+dcxtuXWvV5/xufO/TOPkCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBMQXICC+ALfPdnhzj3vnrIAT5xJMm4+xc593OnG+wbT/nZ2f88a0ORJOvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIiC9A4Pt5nm2L7bwPfutcgmn300+84//Ja936OzyRky9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEPjZudiJcxum3fGfdn9/2jNba8/7uvV/53fjzAonX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBfg9tkO0+YbnLjWzmfe+d13mvbeV1m11rT3dSsnX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBfg9tkOt7p13sLOZ945+2KaaTM9Vpn2Tn+H/TacfAEC4gsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AwPfzPF+T7LzrfeJd+BPnP0ybSzDtjv+0mRWf/Pv53bjPTr4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBcgIL4AAfEFCIgvQODI2Q7T7pXvdOs8ilWm3fHfObvg1hkIfy6d++HkCxAQX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIEfnYuNm2Wwol34XfOHDjxvU/bn2mzLz55Dsk0Tr4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBcgIL4AAfEFCIgvwO2zHVbNUpg2/+EN32vP5+w0bY7EtHkmn7zPbzj5AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgC3z3bYeX9/1T3uW+cSrHrmnfvzyfv85nOm/X9NexfTOPkCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBMQXICC+ALfPdlh1h33nWtPmEky7v//GtP259Znf2LnWKn8unSPh5AsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgC3D7bYdq98p0zEKbd8Z9m5938VWtNmyfwyb+xPwd+LydfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyDw/TzP1412zlvYecd/2vNMu5u/c17HG57nvhksqzj5AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgCBn52LnXg/fef8h1X7M+153qy183lWOXFOwrQ9/OTv5eQLEBBfgID4AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4Atw+22HVXfhPXuuNnfMo3ti51q1zAKa902n7/HvgbBAnX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBfg9tkO0+5W77TqTv20z5n2Tj3P3ztxRsTvsPkqbzj5AgTEFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgC3z3Z448Q72jvv769a680+nziXYNr3mvY8J/4P/h64h284+QIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBcgIL4AgXGzHd6Ydjd/51qrvvuJMyJWrXXiPk/7nGl+h82jeMPJFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIHDnbgfvuy6+aybBqrVWfs3MexRvTZl/cus9vOPkCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBMQXICC+AAGzHQZZdV9+2t38nfflb51ZsfO3sepzps2smMbJFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIfD/Ps22xnXe9d5p2h/3WPTzRzhkIJ87r+HPp7/kNJ1+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBMQXIPDzNcytd/w/2a339998rxN/zzvnNnzy79DJFyAgvgAB8QUIiC9AQHwBAuILEBBfgID4AgTEFyAgvgAB8QUIfD/PU6wL8NGcfAEC4gsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+AgPgCBMQXICC+AAHxBQiIL0BAfAEC4gsQEF+Ar/3+B2sL9IoyRfp/AAAAAElFTkSuQmCC" alt="尊福祭祀商行官方 LINE QR Code">
+      <div class="qlabel">加入官方 LINE 好友</div>
+    </div>
+    <div class="lineid">LINE ID：@269ogrwo｜預訂專線・掃碼諮詢</div>
+    <div class="qrrow">
+      <div class="qmini">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgQAAAIECAIAAADpYKHBAAAJ6UlEQVR4nO3cMY7rzBGF0R5jcgdermIt14FXQKM28KOB16h3q3nOAoakRM2HTu7P8zwLgHf719++AQD+PjEAQAwAEAMAxACAIgYAiAEAYgCAGABQxAAAMQBADAAQAwCKGAAgBgCIAQBiAEARAwDEAAAxAEAMAChiAIAYACAGAIgBAEUMABADAMQAADEAoIgBAGIAgBgAIAYAFDEAQAwAWOu382Kf//x7vdX3v/9r+3xOXcs9z7pWmrTva6Jv4/fuZACAGAAgBgCIAQBFDAAQAwDEAAAxAKCIAQBiAIAYANC9TfTmDZZTJm65vPmeT/0dOz//zP+NP+dkAIAYACAGAIgBAEUMABADAMQAADEAoIgBAGIAgBgAkLhNNHELaOKzd27vvHnvpVPnftHEHaQ3/9/Y4WQAgBgAIAYAiAEARQwAEAMAxAAAMQCgiAEAYgCAGAAwdZvoVqf2TCZuwkx89lP3PHEvaOJuFf/MyQAAMQBADAAQAwCKGAAgBgCIAQBiAEARAwDEAAAxAMA20Txpu0On2LrJ2S/inZwMABADAMQAADEAoIgBAGIAgBgAIAYAFDEAQAwAEAMApm4T3bqvcmpbpnO/aOI9d74/p57r1D2nbVt1fhe3/t84xckAADEAQAwAEAMAihgAIAYAiAEAYgBAEQMAxAAAMQAgcZsobTuFnt0hf6fHrc/l/8afczIAQAwAEAMAxACAIgYAiAEAYgCAGABQxAAAMQBADADo3iba2TPhvs/51P10/p2J+zy3Snufb+VkAIAYACAGAIgBAEUMABADAMQAADEAoIgBAGIAgBgA0L1NdErn3kvnjs2OzmtN/E4nPvutG1ATf8u33vMOJwMAxAAAMQBADAAoYgCAGAAgBgCIAQBFDAAQAwDEAIDubaKJmx5v3gI6tcv05mc/9XfS7vnWLaDPpb/3HU4GAIgBAGIAgBgAUMQAADEAQAwAEAMAihgAIAYAiAEAa62f53leu02UtquTtqfUudOS9l3wzt/pN+x97txBcjIAQAwAEAMAxACAIgYAiAEAYgCAGABQxAAAMQBADABYa/12XqxzZ2PiNoh77tG5udSpc5OKP5f2jjkZACAGAIgBAGIAQBEDAMQAADEAQAwAKGIAgBgAIAYArLV+nudpu1jn5smp3Y+J9zxxn+fWXZ1T9zzx2Sf6hv3f6PwNOhkAIAYAiAEAYgBAEQMAxAAAMQBADAAoYgCAGAAgBgCstX5XmIl7OGlO7aKkbd107r3c+m7sSNtBunXf6Rv2/jgZACAGAIgBAGIAQBEDAMQAADEAQAwAKGIAgBgAIAYArLV+nud57bbMRGl7Jqfc+n11fqcTP8O0nahP2MZR5+/dyQAAMQBADAAQAwCKGAAgBgCIAQBiAEARAwDEAAAxAGCt9dt5sbRNoc5dlLR9lR2dzzXxM0x7n3fcuquzo/P9+Q58N5wMABADAMQAADEAoIgBAGIAgBgAIAYAFDEAQAwAEAMAureJ0rx5d2iitK2bW/eddqS9z52/i0/j772TkwEAYgCAGAAgBgAUMQBADAAQAwDEAIAiBgCIAQBiAMBa6+d5njVN2j5P5w7JxB2kzn2etN2YW7+vHd6fWZwMABADAMQAADEAoIgBAGIAgBgAIAYAFDEAQAwAEAMAureJOjeFTu2Q3Ho/O9I2WNK2bk5d683PnvYb3DHxnnc4GQAgBgCIAQBiAEARAwDEAAAxAEAMAChiAIAYACAGAHRvE52Stp2StveyY+IOUud3MfE7PSXt80n7XXwvfTecDAAQAwDEAAAxAKCIAQBiAIAYACAGABQxAEAMABADALq3idI2hTqvlbbl0mninlLnJsyp92fi/XjnczgZACAGAIgBAGIAQBEDAMQAADEAQAwAKGIAgBgAIAYAdG8TvVnark7aHs6Ozr2pNGkbPhO3idLu+Rv2HjoZACAGAIgBAGIAQBEDAMQAADEAQAwAKGIAgBgAIAYAdG8Tpe2rpEnbFJp4rbR7TtuoSdsCStvI+jS+hzs6n93JAAAxAEAMABADAIoYACAGAIgBAGIAQBEDAMQAADEAoHubqFPa5smbt5vStlzS9nl2TLznU9Leje/AzaUdTgYAiAEAYgCAGABQxAAAMQBADAAQAwCKGAAgBgCIAQCJ20QTNz0677lzO+WUtGdPu9at+zwTn+uUtM95h5MBAGIAgBgAIAYAFDEAQAwAEAMAxACAIgYAiAEAYgDAWuu382Kd2yCdmydpOy0T94tuvdaOtC2gtPf51nf+G7ax5mQAgBgAIAYAiAEARQwAEAMAxAAAMQCgiAEAYgCAGADQvU20o3M/JG2DZeL93Lrzk7ZRc+t32nk/E3eZvo37RU4GAIgBAGIAgBgAUMQAADEAQAwAEAMAihgAIAYAiAEAidtEOzr3Q3aulbb30mnirk7nRs2tOzYTt6Q6/8534HfhZACAGAAgBgCIAQBFDAAQAwDEAAAxAKCIAQBiAIAYADB1m6hzWyZtN2bis59y67N37julfac7Op/9G7a11cnJAAAxAEAMABADAIoYACAGAIgBAGIAQBEDAMQAADEAoHub6NQWR9rfOWXi/kznZ5i2qzNxB+nWHa0dnZtCn7DvdIeTAQBiAIAYACAGABQxAEAMABADAMQAgCIGAIgBAGIAQPc20cS9jlN29kwm7rScutabn31H2udz6/18Lr3WDicDAMQAADEAQAwAKGIAgBgAIAYAiAEARQwAEAMAxACA7m2iHZ1bHKfcunWzc63OfZWJ70ba53zqfjp1fu/fge/YKU4GAIgBAGIAgBgAUMQAADEAQAwAEAMAihgAIAYAiAEAidtEOzq3Uzq3StJ2h978fd26h3Nq4+jUd5q2gzTxMzzFyQAAMQBADAAQAwCKGAAgBgCIAQBiAEARAwDEAAAxAGDqNtGbndo86dzDmbhfdOtnOHFzqXOzq1Pa/TgZACAGAIgBAGIAQBEDAMQAADEAQAwAKGIAgBgAIAYA2CZ6r7QtoLSdllM6d3XSNpc6n/3UtT6Nv4u0LSknAwDEAAAxAEAMAChiAIAYACAGAIgBAEUMABADAMQAgKnbRLfu2HRuy0zcjUmTti2Tdj8Td4e+YZ9PJycDAMQAADEAQAwAKGIAgBgAIAYAiAEARQwAEAMAxACAxG2iW3ds0kzcYEnbXNrReT8T7znN58X/f5wMABADAMQAADEAoIgBAGIAgBgAIAYAFDEAQAwAEAMA1lo/z/P87XsA4C9zMgBADAAQAwDEAIAiBgCIAQBiAIAYAFDEAAAxAEAMABADAIoYACAGAIgBAGIAQBEDAMQAADEAQAwAKGIAgBgAIAYAiAEARQwAEAMAxAAAMQCgiAEAYgCAGAAgBgAUMQBADAAQA4DFWv8HGxuimTSAHcgAAAAASUVORK5CYII=" alt="Google 地圖 QR Code：尊福祭祀商行">
+        <div class="t">📍 Google 地圖</div>
+        <div class="u">尊福祭祀商行（嘉義水上）</div>
+      </div>
+      <div class="qmini">
+        <img src="data:image/png;base64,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" alt="官方網站 QR Code">
+        <div class="t">🌐 官方網站</div>
+        <div class="u">zun-fu.com</div>
+      </div>
+      <div class="qmini">
+        <img src="data:image/png;base64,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" alt="Facebook 粉絲專頁 QR Code">
+        <div class="t">📘 FB 粉絲專頁</div>
+        <div class="u">尊福祭祀商行</div>
+      </div>
+    </div>
+    <div class="qrrow-hint">手機相機對準即可開啟｜左起：Google 地圖・官方網站・Facebook 粉絲專頁</div>
+    <div class="orn" style="margin-top:14px">❖ ── 誠心供奉・福澤綿長 ── ❖</div>
+  </div>
+</section>
+
+<!-- ══════════ 統計分析 ══════════ -->
+<section id="v-stats" class="hide">
+  <div class="card">
+    <h2>整體概況</h2>
+    <div class="statgrid">
+      <div class="stat"><div class="n" id="sAll">0</div><div class="t">訪談總筆數</div></div>
+      <div class="stat"><div class="n" id="sPub">0</div><div class="t">一般民眾</div></div>
+      <div class="stat"><div class="n" id="sPeer">0</div><div class="t">同行業者</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>每月數據分類</h2>
+    <table id="monthTable"><thead><tr><th>月份</th><th>一般民眾</th><th>同行業者</th><th>合計</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h2>題目答案分布</h2>
+    <div class="row">
+      <select id="statMonth" onchange="renderStats()"></select>
+      <select id="statGroup" onchange="renderStats()">
+        <option value="public">一般民眾題目</option>
+        <option value="peer">同行業者題目</option>
+      </select>
+    </div>
+    <div id="statQ"></div>
+  </div>
+</section>
+
+<!-- ══════════ 訪談紀錄 ══════════ -->
+<section id="v-list" class="hide">
+  <div class="card">
+    <h2>訪談紀錄清單</h2>
+    <div class="row">
+      <select id="listMonth" onchange="renderList()"></select>
+      <select id="listGroup" onchange="renderList()">
+        <option value="all">全部客群</option><option value="public">一般民眾</option><option value="peer">同行業者</option>
+      </select>
+    </div>
+    <div id="recList"></div>
+  </div>
+</section>
+
+<!-- ══════════ 後台管理 ══════════ -->
+<section id="v-admin" class="hide">
+  <div class="card" id="adminLock">
+    <h2>後台登入</h2>
+    <label class="f">管理密碼（預設 8888，登入後可更改）</label>
+    <input type="password" id="pwIn" onkeydown="if(event.key==='Enter')unlock()">
+    <br><br><button class="big" onclick="unlock()">🔓 登入後台</button>
+  </div>
+  <div class="hide" id="adminBody">
+    <div class="card">
+      <h2>題目編輯</h2>
+      <div class="row">
+        <select id="adGroup" onchange="renderAdminQ()">
+          <option value="public">一般民眾題目</option><option value="peer">同行業者題目</option>
+        </select>
+        <button class="mid" onclick="addQ()">＋ 新增題目</button>
+      </div>
+      <div id="adQList"></div>
+      <p class="small">※ 修改題目不影響已儲存的舊紀錄；選項用「、」頓號分隔。</p>
+    </div>
+    <div class="card">
+      <h2>資料管理</h2>
+      <button class="mid" onclick="expCSV()">📥 匯出 CSV（Excel 可開）</button>
+      <button class="mid" onclick="expJSON()">📦 匯出完整備份 JSON</button>
+      <button class="mid" onclick="document.getElementById('impFile').click()">📤 匯入備份 JSON</button>
+      <input type="file" id="impFile" class="hide" accept=".json" onchange="impJSON(this)">
+      <button class="mid danger" onclick="clearAll()">🗑️ 清空全部訪談紀錄</button>
+      <p class="small">※ 資料存在這台裝置的瀏覽器內（離線可用）。換裝置前請先匯出備份 JSON，到新裝置匯入即可接續。</p>
+    </div>
+    <div class="card">
+      <h2>更改管理密碼</h2>
+      <div class="row">
+        <input type="password" id="pwNew" placeholder="輸入新密碼">
+        <button class="mid" onclick="chgPw()">更新密碼</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ───────── 儲存層 ───────── */
+const LS_Q='zf_questions', LS_R='zf_records', LS_P='zf_pw';
+const GNAME={public:'一般民眾',peer:'同行業者'};
+const DEFAULT_Q={
+ public:[
+  {id:'p1',text:'請問您平常多久會準備祭拜供品一次？',type:'single',options:['每月初一、十五','逢年過節才準備','神明聖誕、廟會期間','家中有需要才準備','很少準備']},
+  {id:'p2',text:'神明聖誕（媽祖生、關帝聖誕等）要準備哪些祭拜供品，您清楚嗎？',type:'single',options:['很清楚，都自己準備','大概知道，會再請教別人','不太清楚，希望有人給建議']},
+  {id:'p3',text:'祝壽商品（壽桃塔、壽麵、祝壽香塔）您通常如何購買？',type:'single',options:['附近糕餅店、佛具店','請廟方或代辦協助','打電話向熟識店家訂','網路或 LINE 訂購','沒有買過']},
+  {id:'p4',text:'以下哪些商品您有需要或想多了解？（可複選）',type:'multi',options:['壽桃塔、壽麵','祝壽香塔','普渡供品組','罐頭塔','精品紙紮','鮮花、花籃','悼念奠品']},
+  {id:'p5',text:'若可用 LINE 線上詢問、下訂並協助配送到府或廟口，您的意願是？',type:'single',options:['很有興趣，想加 LINE','可以試試看','還是習慣現場挑選','目前沒有需要']},
+  {id:'p6',text:'請問您聽過「尊福祭祀商行」嗎？',type:'single',options:['有，曾經購買過','有聽過，還沒買過','今天第一次聽到']},
+  {id:'p7',text:'其他建議或需求',type:'text',options:[]}
+ ],
+ peer:[
+  {id:'b1',text:'貴寶號主要經營項目？（可複選）',type:'multi',options:['糕餅、壽桃製作','佛具、香品','金紙、紙紮','花店、罐頭塔','殯葬禮儀服務','宮廟、法會代辦']},
+  {id:'b2',text:'目前祝壽、普渡類商品的主要進貨方式？',type:'single',options:['自產自製為主','固定配合批發商','多家比價調貨','視訂單臨時調貨']},
+  {id:'b3',text:'旺季（神明聖誕、中元普渡）是否遇過供貨吃緊或缺工？',type:'single',options:['經常遇到','偶爾遇到','很少','不曾遇過']},
+  {id:'b4',text:'是否有興趣與尊福建立調貨、批發或代工合作？',type:'single',options:['有興趣，請與我聯絡','可以先了解品項與報價','暫時不需要']},
+  {id:'b5',text:'對聯合行銷（互相引流、節慶聯合檔期）的意願？',type:'single',options:['願意進一步談','看情況再說','沒有興趣']},
+  {id:'b6',text:'其他合作想法或建議',type:'text',options:[]}
+ ]
+};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let Q=load(LS_Q,null); if(!Q){Q=DEFAULT_Q;save(LS_Q,Q);}
+let R=load(LS_R,[]);
+const getPw=()=>localStorage.getItem(LS_P)||'8888';
+
+/* ───────── 共用 ───────── */
+function toast(msg,bad){const t=document.getElementById('toast');t.textContent=msg;t.style.background=bad?'#a00':'var(--ok)';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200);}
+function go(v){
+ document.querySelectorAll('main>section').forEach(s=>s.classList.add('hide'));
+ document.getElementById('v-'+v).classList.remove('hide');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v==='stats')renderStats(); if(v==='list')renderList(); if(v==='admin')renderAdminQ();
+}
+const monthOf=r=>(r.date||'').slice(0,7);
+function monthOptions(sel){
+ const ms=[...new Set(R.map(monthOf).filter(Boolean))].sort().reverse();
+ sel.innerHTML='<option value="all">全部月份</option>'+ms.map(m=>`<option value="${m}">${m.replace('-',' 年 ')} 月</option>`).join('');
+}
+
+/* ───────── 問卷填寫 ───────── */
+let curGroup=null;
+document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
+function setGroup(g){
+ curGroup=g;
+ document.querySelectorAll('#fGroup label').forEach(l=>l.classList.toggle('pick',l.dataset.g===g));
+ document.getElementById('qHint').classList.add('hide');
+ document.getElementById('qArea').classList.remove('hide');
+ document.getElementById('qTitle').textContent='訪談題目｜'+GNAME[g];
+ renderSurveyQ();
+}
+function renderSurveyQ(){
+ const box=document.getElementById('qList');
+ box.innerHTML=Q[curGroup].map((q,i)=>{
+  let body='';
+  if(q.type==='text'){body=`<textarea data-qid="${q.id}" placeholder="請填寫…"></textarea>`;}
+  else{
+   const t=q.type==='multi'?'checkbox':'radio';
+   body=q.options.map(o=>`<label class="opt"><input type="${t}" name="q_${q.id}" value="${o.replace(/"/g,'&quot;')}">${o}</label>`).join('');
+  }
+  return `<div class="q"><div class="qt">${i+1}. ${q.text}${q.type==='multi'?'<span class="small">（可複選）</span>':''}</div>${body}</div>`;
+ }).join('');
+ box.querySelectorAll('.opt input').forEach(inp=>{
+  inp.addEventListener('change',()=>{
+   if(inp.type==='radio')inp.closest('.q').querySelectorAll('.opt').forEach(o=>o.classList.remove('pick'));
+   inp.closest('.opt').classList.toggle('pick',inp.checked);
+  });
+ });
+}
+function saveRecord(){
+ if(!curGroup)return toast('請先選擇客群',1);
+ const date=document.getElementById('fDate').value;
+ if(!date)return toast('請填受訪日期',1);
+ const answers={};
+ for(const q of Q[curGroup]){
+  if(q.type==='text'){const el=document.querySelector(`textarea[data-qid="${q.id}"]`);answers[q.id]=el?el.value.trim():'';}
+  else{
+   const vs=[...document.querySelectorAll(`input[name="q_${q.id}"]:checked`)].map(x=>x.value);
+   answers[q.id]=q.type==='multi'?vs:(vs[0]||'');
+  }
+ }
+ const answered=Object.values(answers).some(v=>Array.isArray(v)?v.length:v);
+ if(!answered)return toast('至少回答一題再儲存',1);
+ R.push({id:Date.now()+''+Math.floor(Math.random()*999),ts:new Date().toISOString(),date,group:curGroup,
+  area:document.getElementById('fArea').value.trim(),name:document.getElementById('fName').value.trim(),
+  phone:document.getElementById('fPhone').value.trim(),note:document.getElementById('fNote').value.trim(),answers});
+ save(LS_R,R);
+ document.getElementById('fName').value='';document.getElementById('fPhone').value='';document.getElementById('fNote').value='';
+ renderSurveyQ();
+ toast('✅ 已儲存，共 '+R.length+' 筆');
+}
+
+/* ───────── 統計分析 ───────── */
+function renderStats(){
+ document.getElementById('sAll').textContent=R.length;
+ document.getElementById('sPub').textContent=R.filter(r=>r.group==='public').length;
+ document.getElementById('sPeer').textContent=R.filter(r=>r.group==='peer').length;
+ const tb=document.querySelector('#monthTable tbody');
+ const ms=[...new Set(R.map(monthOf).filter(Boolean))].sort().reverse();
+ tb.innerHTML=ms.map(m=>{
+  const p=R.filter(r=>monthOf(r)===m&&r.group==='public').length;
+  const b=R.filter(r=>monthOf(r)===m&&r.group==='peer').length;
+  return `<tr><td>${m}</td><td>${p}</td><td>${b}</td><td><b>${p+b}</b></td></tr>`;
+ }).join('')||'<tr><td colspan="4">尚無資料</td></tr>';
+ const sm=document.getElementById('statMonth');
+ const keep=sm.value; monthOptions(sm); if([...sm.options].some(o=>o.value===keep))sm.value=keep;
+ const g=document.getElementById('statGroup').value, mo=sm.value||'all';
+ const rows=R.filter(r=>r.group===g&&(mo==='all'||monthOf(r)===mo));
+ document.getElementById('statQ').innerHTML=Q[g].map(q=>{
+  if(q.type==='text'){
+   const txts=rows.map(r=>r.answers[q.id]).filter(Boolean);
+   return `<h3>${q.text}</h3>`+(txts.length?txts.map(t=>`<div class="rec">💬 ${t}</div>`).join(''):'<p class="small">（無文字回覆）</p>');
+  }
+  const cnt={};q.options.forEach(o=>cnt[o]=0);
+  rows.forEach(r=>{const a=r.answers[q.id];(Array.isArray(a)?a:[a]).forEach(v=>{if(v in cnt)cnt[v]++;else if(v)cnt[v]=1;});});
+  const max=Math.max(1,...Object.values(cnt)), tot=rows.length||1;
+  return `<h3>${q.text}</h3>`+Object.entries(cnt).map(([o,n])=>
+   `<div class="bar"><i style="width:${Math.round(n/max*100)}%"></i><span>${o}：${n} 筆（${Math.round(n/tot*100)}%）</span></div>`).join('');
+ }).join('')+(rows.length?'':'<p class="small">此篩選條件下尚無資料。</p>');
+}
+
+/* ───────── 紀錄清單 ───────── */
+function renderList(){
+ const sel=document.getElementById('listMonth');const keep=sel.value;monthOptions(sel);
+ if([...sel.options].some(o=>o.value===keep))sel.value=keep;
+ const mo=sel.value||'all',g=document.getElementById('listGroup').value;
+ const rows=R.filter(r=>(mo==='all'||monthOf(r)===mo)&&(g==='all'||r.group===g)).sort((a,b)=>b.ts.localeCompare(a.ts));
+ document.getElementById('recList').innerHTML=rows.map(r=>{
+  const qs=Q[r.group]||[];
+  const ans=qs.map(q=>{const a=r.answers[q.id];const v=Array.isArray(a)?a.join('、'):a;return v?`<div>▸ ${q.text}<br>　<b>${v}</b></div>`:'';}).join('');
+  return `<div class="rec">
+   <span class="${r.group==='public'?'tagP':'tagB'}">${GNAME[r.group]}</span>
+   📅 ${r.date}　📍 ${r.area||'—'}　👤 ${r.name||'—'}　📞 ${r.phone||'—'}
+   ${ans}${r.note?`<div>📝 備註：${r.note}</div>`:''}
+   <button class="mid warn" onclick="delRec('${r.id}')">刪除此筆</button>
+  </div>`;
+ }).join('')||'<p class="small">此條件下沒有紀錄。</p>';
+}
+function delRec(id){if(!confirm('確定刪除這筆訪談？'))return;R=R.filter(r=>r.id!==id);save(LS_R,R);renderList();toast('已刪除');}
+
+/* ───────── 後台管理 ───────── */
+function unlock(){
+ if(document.getElementById('pwIn').value===getPw()){
+  document.getElementById('adminLock').classList.add('hide');
+  document.getElementById('adminBody').classList.remove('hide');
+  renderAdminQ();
+ }else toast('密碼錯誤',1);
+}
+function chgPw(){const p=document.getElementById('pwNew').value.trim();if(!p)return toast('請輸入新密碼',1);localStorage.setItem(LS_P,p);document.getElementById('pwNew').value='';toast('密碼已更新');}
+function renderAdminQ(){
+ if(document.getElementById('adminBody').classList.contains('hide'))return;
+ const g=document.getElementById('adGroup').value;
+ document.getElementById('adQList').innerHTML=Q[g].map((q,i)=>`
+  <div class="adminq">
+   <b>${i+1}.</b>
+   <input type="text" value="${q.text.replace(/"/g,'&quot;')}" onchange="edQ('${g}',${i},'text',this.value)">
+   <div class="row" style="margin-top:6px">
+    <select onchange="edQ('${g}',${i},'type',this.value)">
+     <option value="single"${q.type==='single'?' selected':''}>單選題</option>
+     <option value="multi"${q.type==='multi'?' selected':''}>複選題</option>
+     <option value="text"${q.type==='text'?' selected':''}>文字題</option>
+    </select>
+    <button class="mid" onclick="mvQ('${g}',${i},-1)">▲ 上移</button>
+    <button class="mid" onclick="mvQ('${g}',${i},1)">▼ 下移</button>
+    <button class="mid danger" onclick="rmQ('${g}',${i})">刪除</button>
+   </div>
+   ${q.type!=='text'?`<label class="f" style="font-size:18px">選項（用「、」分隔）</label>
+   <input type="text" value="${q.options.join('、').replace(/"/g,'&quot;')}" onchange="edQ('${g}',${i},'options',this.value)">`:''}
+  </div>`).join('');
+}
+function edQ(g,i,k,v){
+ if(k==='options')Q[g][i].options=v.split('、').map(s=>s.trim()).filter(Boolean);
+ else Q[g][i][k]=v;
+ save(LS_Q,Q);renderAdminQ();toast('題目已更新');
+}
+function mvQ(g,i,d){const j=i+d;if(j<0||j>=Q[g].length)return;[Q[g][i],Q[g][j]]=[Q[g][j],Q[g][i]];save(LS_Q,Q);renderAdminQ();}
+function rmQ(g,i){if(!confirm('確定刪除此題？'))return;Q[g].splice(i,1);save(LS_Q,Q);renderAdminQ();toast('已刪除題目');}
+function addQ(){const g=document.getElementById('adGroup').value;Q[g].push({id:'q'+Date.now(),text:'新題目（請編輯）',type:'single',options:['選項一','選項二']});save(LS_Q,Q);renderAdminQ();}
+
+/* ───────── 匯出／匯入 ───────── */
+function dl(name,content,mime){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([content],{type:mime}));
+ a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+function expCSV(){
+ if(!R.length)return toast('尚無資料可匯出',1);
+ const esc=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+ const qsAll=[...Q.public,...Q.peer];
+ const head=['日期','月份','客群','地點','稱呼','聯絡方式',...qsAll.map(q=>q.text),'備註'];
+ const lines=R.map(r=>{
+  const base=[r.date,monthOf(r),GNAME[r.group],r.area,r.name,r.phone];
+  const ans=qsAll.map(q=>{const a=r.answers[q.id];return Array.isArray(a)?a.join('、'):(a||'');});
+  return [...base,...ans,r.note].map(esc).join(',');
+ });
+ dl('尊福訪談資料_'+new Date().toISOString().slice(0,10)+'.csv','﻿'+head.map(esc).join(',')+'\n'+lines.join('\n'),'text/csv;charset=utf-8');
+ toast('CSV 已匯出');
+}
+function expJSON(){
+ dl('尊福訪談備份_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({questions:Q,records:R,exported:new Date().toISOString()},null,1),'application/json');
+ toast('備份已匯出');
+}
+function impJSON(inp){
+ const f=inp.files[0];if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{try{
+  const d=JSON.parse(rd.result);
+  if(!d.records||!d.questions)throw 0;
+  const ids=new Set(R.map(r=>r.id));
+  let n=0;d.records.forEach(r=>{if(!ids.has(r.id)){R.push(r);n++;}});
+  Q=d.questions;save(LS_Q,Q);save(LS_R,R);
+  toast('匯入完成，新增 '+n+' 筆');renderAdminQ();
+ }catch(e){toast('檔案格式錯誤',1);}};
+ rd.readAsText(f);inp.value='';
+}
+function clearAll(){
+ if(!confirm('⚠️ 將清空全部訪談紀錄（題目保留），確定嗎？'))return;
+ if(!confirm('再次確認：建議先「匯出備份 JSON」。真的要清空？'))return;
+ R=[];save(LS_R,R);toast('已清空紀錄');
+}
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
+</body>
+</html>
