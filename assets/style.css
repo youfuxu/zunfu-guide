@@ -42,7 +42,7 @@ article a{text-decoration:underline;text-decoration-color:rgba(168,35,28,.3)}
 
 /* 表格 */
 .table-scroll{overflow-x:auto;margin:26px 0}
-table{width:100%;border-collapse:collapse;font-size:18.5px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:20.5px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--red);color:#fff;font-weight:700;white-space:nowrap}
 tr:nth-child(even) td{background:#FCF8F1}
@@ -55,12 +55,12 @@ blockquote p{margin:0}
 /* 商品卡 */
 .prod{background:var(--gold-soft);border:1px solid #E8DCC0;border-radius:8px;padding:18px 22px;margin:20px 0}
 .prod h3{margin:0 0 8px;color:var(--red-dark)}
-.prod p{margin:0;font-size:19px}
+.prod p{margin:0;font-size:20.5px}
 
 /* CTA 洽詢 */
 .cta{background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;border-radius:10px;padding:30px 34px;margin:44px 0 8px;text-align:center}
 .cta h3{color:#fff;font-size:27px;font-weight:800;margin-bottom:12px;font-family:'Noto Serif TC',serif}
-.cta p{color:#FBEAD0;margin-bottom:9px;font-size:19.5px}
+.cta p{color:#FBEAD0;margin-bottom:9px;font-size:20.5px}
 .phones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;margin:18px 0}
 .phones .ph{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(255,255,255,.12);border:1px solid rgba(255,233,176,.5);border-radius:10px;padding:12px 22px;font-size:28px;font-weight:900;color:#FFE9B0;letter-spacing:.02em;text-decoration:none}
 .phones .ph:hover{background:rgba(255,255,255,.2)}
@@ -69,7 +69,7 @@ blockquote p{margin:0}
 .cta a{color:#FFE9B0;font-weight:700}
 
 /* 免責 / 說明 */
-.note{font-size:16.5px;color:var(--muted);background:var(--note-bg);border:1px solid #EFE3C6;border-radius:8px;padding:18px 22px;margin:30px 0 0;line-height:1.9}
+.note{font-size:20px;color:var(--muted);background:var(--note-bg);border:1px solid #EFE3C6;border-radius:8px;padding:18px 22px;margin:30px 0 0;line-height:1.9}
 
 /* 首頁 / 索引 */
 .hero{background:linear-gradient(135deg,#FBF0DD,#F7E6E2);border-bottom:2px solid var(--gold);padding:58px 0 50px;text-align:center}
