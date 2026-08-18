@@ -286,7 +286,7 @@ def main():
             continue
         cards = "".join(card(a, a["_slug"]) for a in by_cat[cat_key])
         secs.append(f'<div class="section-title"><span class="bar"></span>{name}'
-                    f'<a href="{cslug}.html" style="font-size:14px;font-weight:500;margin-left:auto">看全部 →</a></div>'
+                    f'<a class="more-link" href="{cslug}.html">看全部 →</a></div>'
                     f'<div class="section-sub">{sub}</div><div class="cards">{cards}</div>')
     hero = (f'<div class="hero"><div class="wrap">'
             f'<img src="assets/logo.jpg" alt="尊福祭祀商行" style="height:96px;width:auto;margin-bottom:14px">'
