@@ -102,6 +102,7 @@ TEL1, TEL2 = "0981-118-308", "0912-753-700"
 LINE_URL = "https://line.me/R/ti/p/@269ogrwo"  # 官方帳號（2026-07 啟用，取代舊個人 LINE）
 WEB = "https://zun-fu.com/"
 ADDR = "嘉義縣水上鄉溪洲村外溪洲120-18號"
+SERVICE_HOURS_NOTICE = "服務時間請先以電話或 LINE 確認"
 
 # 分類：key → (顯示名, slug, 說明)
 CATS = {
@@ -161,7 +162,7 @@ def footer():
     return (f'<footer><div class="wrap">'
             f'<div><strong>{BRAND}</strong>　|　{TAGLINE}</div>'
             f'<div>電話：{TEL1}（徐小姐）／ {TEL2}（徐先生）　|　<a href="{LINE_URL}" target="_blank" rel="noopener">LINE</a>　|　<a href="{WEB}" target="_blank" rel="noopener">官網 zun-fu.com</a></div>'
-            f'<div>{ADDR}　·　週一～週六 08:00–20:00（週日公休）</div>'
+            f'<div>{ADDR}　·　{SERVICE_HOURS_NOTICE}</div>'
             f'<div style="margin-top:6px">{links}</div></div></footer>')
 
 

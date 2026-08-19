@@ -95,6 +95,13 @@ if (!(Test-Path -LiteralPath $sitemapPath)) {
     $failures += "sitemap.xml: XML 無法解析（$($_.Exception.Message)）"
   }
 }
+$publicHoursPendingPattern = '週一至週六\s+08:00|週一～週六\s+08:00|全年無休'
+foreach ($file in $publicHtml) {
+  $html = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
+  if ($html -match $publicHoursPendingPattern) {
+    $failures += "$($file.FullName): PUBLIC_HOURS_PENDING，業主確認前不得公開固定營業時間"
+  }
+}
 $cssPath = Join-Path $Root 'assets\style.css'
 $css = Get-Content -LiteralPath $cssPath -Raw -Encoding UTF8
 foreach ($small in @('font-size:14px','font-size:15px','font-size:16px','font-size:16.5px','font-size:17px','font-size:18px','font-size:19px')) {
