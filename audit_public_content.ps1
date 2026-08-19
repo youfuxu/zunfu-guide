@@ -1,4 +1,4 @@
-﻿param(
+param(
   [string]$Root = (Split-Path -Parent $MyInvocation.MyCommand.Path)
 )
 
@@ -61,6 +61,40 @@ foreach ($file in $files) {
   }
 }
 
+$publicHtml = @($files | Where-Object { $_.Extension -ieq '.html' })
+$expectedBase = 'https://youfuxu.github.io/zunfu-guide'
+foreach ($file in $publicHtml) {
+  $html = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
+  $canonicalMatches = [regex]::Matches($html, '<link(?=[^>]*\brel\s*=\s*["'']canonical["''])[^>]*\bhref\s*=\s*["'']([^"'']+)["'']', 'IgnoreCase')
+  if ($canonicalMatches.Count -ne 1) {
+    $failures += "$($file.FullName): canonical 數量應為 1，實際為 $($canonicalMatches.Count)"
+  } elseif ($canonicalMatches[0].Groups[1].Value -notmatch ('^' + [regex]::Escape($expectedBase) + '(/|$)')) {
+    $failures += "$($file.FullName): canonical 未使用內容站主網域"
+  }
+}
+$robotsPath = Join-Path $Root 'robots.txt'
+if (!(Test-Path -LiteralPath $robotsPath)) {
+  $failures += 'robots.txt: 檔案不存在'
+} elseif ((Get-Content -LiteralPath $robotsPath -Raw -Encoding UTF8) -notmatch ('(?im)^Sitemap:\s*' + [regex]::Escape($expectedBase) + '/sitemap\.xml')) {
+  $failures += 'robots.txt: 未宣告內容站 sitemap'
+}
+$sitemapPath = Join-Path $Root 'sitemap.xml'
+if (!(Test-Path -LiteralPath $sitemapPath)) {
+  $failures += 'sitemap.xml: 檔案不存在'
+} else {
+  try {
+    [xml]$sitemap = Get-Content -LiteralPath $sitemapPath -Raw -Encoding UTF8
+    $locs = @($sitemap.urlset.url.loc)
+    if ($locs.Count -ne $publicHtml.Count) {
+      $failures += "sitemap.xml: URL 數量 $($locs.Count)，應與公開 HTML $($publicHtml.Count) 相同"
+    }
+    if (@($locs | Where-Object { $_ -notmatch ('^' + [regex]::Escape($expectedBase) + '/') }).Count -gt 0) {
+      $failures += 'sitemap.xml: 存在非內容站主網域 URL'
+    }
+  } catch {
+    $failures += "sitemap.xml: XML 無法解析（$($_.Exception.Message)）"
+  }
+}
 $cssPath = Join-Path $Root 'assets\style.css'
 $css = Get-Content -LiteralPath $cssPath -Raw -Encoding UTF8
 foreach ($small in @('font-size:14px','font-size:15px','font-size:16px','font-size:16.5px','font-size:17px','font-size:18px','font-size:19px')) {
@@ -76,4 +110,5 @@ if ($failures.Count -gt 0) {
   Write-Error (($failures | Sort-Object -Unique) -join [Environment]::NewLine)
   exit 1
 }
+Write-Output 'LOCAL_SEO_AUDIT=PASS'
 Write-Output 'PUBLIC_CONTENT_AUDIT=PASS'

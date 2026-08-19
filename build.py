@@ -6,6 +6,7 @@
 """
 import re
 import html
+from datetime import date
 
 # 本機建置環境未安裝第三方 Markdown 套件時，使用這個保守 fallback，
 # 讓內容站仍可在離線環境重建；有 markdown 套件時則沿用原本完整解析器。
@@ -202,6 +203,7 @@ def article_page(art, cat_key, slug):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}｜{BRAND}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -237,7 +239,8 @@ def card(art, slug, prefix="posts/"):
             f'<div class="cd">{desc}…</div></a>')
 
 
-def page_shell(title, desc, body, prefix=""):
+def page_shell(title, desc, body, prefix="", canonical_url=None):
+    canonical_tag = (f'<link rel="canonical" href="{canonical_url}">' if canonical_url else "")
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -245,6 +248,7 @@ def page_shell(title, desc, body, prefix=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
+{canonical_tag}
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:site_name" content="{BRAND}">
@@ -262,9 +266,28 @@ def page_shell(title, desc, body, prefix=""):
 """
 
 
+def write_seo_files(urls):
+    unique_urls = list(dict.fromkeys(urls))
+    today = date.today().isoformat()
+    sitemap_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for url in unique_urls:
+        sitemap_lines.append(
+            f"  <url><loc>{html.escape(url, quote=False)}</loc><lastmod>{today}</lastmod></url>"
+        )
+    sitemap_lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sitemap_lines) + "\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
 def main():
     by_cat = {c: [] for c in CAT_ORDER}
     total = 0
+    sitemap_urls = [f"{BASE}/"]
     for md in sorted(SRC.glob("*.md")):
         cat_key = FILE_CAT.get(md.stem)
         if not cat_key:
@@ -274,6 +297,7 @@ def main():
         art["_cat_name"] = CATS[cat_key][0]
         art["_slug"] = md.stem
         (ROOT / "posts" / f"{md.stem}.html").write_text(article_page(art, cat_key, md.stem), encoding="utf-8")
+        sitemap_urls.append(f"{BASE}/posts/{md.stem}.html")
         by_cat[cat_key].append(art)
         total += 1
     print(f"  → 已生成 {total} 篇文章頁")
@@ -293,7 +317,7 @@ def main():
             f'<h1>{BRAND}</h1><div class="sub">{TAGLINE}</div>'
             f'<p>{SITE_DESC}</p></div></div>')
     home_body = hero + '<div class="wrap">' + "".join(secs) + cta_block() + '</div>'
-    (ROOT / "index.html").write_text(page_shell(f"{BRAND}｜{TAGLINE}", SITE_DESC, home_body, prefix=""), encoding="utf-8")
+    (ROOT / "index.html").write_text(page_shell(f"{BRAND}｜{TAGLINE}", SITE_DESC, home_body, prefix="", canonical_url=f"{BASE}/"), encoding="utf-8")
 
     # 分類索引頁
     n = 0
@@ -305,9 +329,12 @@ def main():
         hero = f'<div class="hero"><div class="wrap"><h1>{name}</h1><p>{sub}</p></div></div>'
         body = hero + f'<div class="wrap"><div class="cards" style="margin-top:36px">{cards}</div>' + cta_block() + '</div>'
         (ROOT / f"{cslug}.html").write_text(
-            page_shell(f"{name}｜{BRAND}", f"{name} — {sub}。{BRAND}", body, prefix=""), encoding="utf-8")
+            page_shell(f"{name}｜{BRAND}", f"{name} — {sub}。{BRAND}", body, prefix="", canonical_url=f"{BASE}/{cslug}.html"), encoding="utf-8")
+        sitemap_urls.append(f"{BASE}/{cslug}.html")
         n += 1
     print(f"  → 已生成 首頁 + {n} 個分類索引頁")
+    write_seo_files(sitemap_urls)
+    print("  → 已生成 robots.txt + sitemap.xml")
     print("完成。")
 
 

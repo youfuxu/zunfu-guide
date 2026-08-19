@@ -1,9 +1,9 @@
 # 尊福祭祀商行 — SEO 內容站
 
-嘉義在地大型儀式供品專業供應商。祝壽塔、香塔、精品紙紮、罐頭塔、廟會出陣一手包辦。
+嘉義在地祭祀供品供應商。壽桃壽麵、祝壽香塔、精品紙紮、罐頭塔禮籃與花卉擺設，品項與規格由專人確認。
 
-- `content/*.md` — 依真實商品目錄撰寫的 6 篇 SEO 長文
-- `posts/*.html` — 文章頁；`index.html` + 4 分類索引（zhushou/zhongyuan/miaohui/liyi）
+- content/*.md — 依真實商品目錄撰寫的 SEO 長文
+- posts/*.html — 文章頁；index.html + 5 分類索引；建置時同步產生 robots.txt 與 sitemap.xml
 - `assets/` — style.css（暖色紅金設計系統）、logo.jpg
 - `build.py` — 重跑即重建全站
 
