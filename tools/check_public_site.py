@@ -15,11 +15,15 @@ class ReferenceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.references: list[str] = []
+        self.missing_image_alt = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        if tag == "img" and not str(attributes.get("alt") or "").strip():
+            self.missing_image_alt += 1
         attribute = "src" if tag in {"img", "script", "source"} else "href" if tag in {"a", "link"} else ""
         if attribute:
-            value = dict(attrs).get(attribute)
+            value = attributes.get(attribute)
             if value:
                 self.references.append(value)
 
@@ -30,6 +34,8 @@ def check_site(site: Path = SITE) -> list[str]:
     for html_path in sorted(site.rglob("*.html")):
         parser = ReferenceParser()
         parser.feed(html_path.read_text(encoding="utf-8"))
+        if parser.missing_image_alt:
+            failures.append(f"{html_path.relative_to(site)}: {parser.missing_image_alt} 張圖片缺少 alt")
         for reference in parser.references:
             parts = urlsplit(reference)
             if parts.scheme or parts.netloc or reference.startswith(("#", "data:", "mailto:", "tel:")):
