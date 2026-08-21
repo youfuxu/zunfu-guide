@@ -6,6 +6,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from tools.check_public_site import check_site
+
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_BASE = "https://zun-fu.com"
@@ -63,6 +65,7 @@ class SiteBuildTests(unittest.TestCase):
             self.assertTrue((public / name).exists(), name)
         for name in ("content", "data", "tests", "tools", ".github"):
             self.assertFalse((public / name).exists(), name)
+        self.assertEqual(check_site(public), [])
 
 
 if __name__ == "__main__":
