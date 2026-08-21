@@ -54,6 +54,8 @@ class SiteBuildTests(unittest.TestCase):
         self.assertIn('track("submit_b2b_inquiry")', script)
         self.assertIn("https://line.me/R/oaMessage/", script)
         self.assertIn("encodeURIComponent(message)", script)
+        self.assertIn('window.open(officialAccountMessageUrl(messageBox.value)', script)
+        self.assertNotIn("openLine.href = officialAccountMessageUrl", script)
         self.assertIn('family: "家庭／個人"', script)
         self.assertNotIn('track("' + '" + value(', script)
         self.assertNotIn("fetch(", script)

@@ -73,7 +73,6 @@
     if (!form.reportValidity()) return;
     var message = buildMessage();
     messageBox.value = message;
-    openLine.href = officialAccountMessageUrl(message);
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "start" });
     track("generate_line_message");
@@ -100,6 +99,12 @@
       copyButton.textContent = "已複製，可開啟 LINE";
       track("copy_line_message");
     }
+  });
+
+  openLine.addEventListener("click", function (event) {
+    if (!messageBox.value) return;
+    event.preventDefault();
+    window.open(officialAccountMessageUrl(messageBox.value), "_blank", "noopener,noreferrer");
   });
 
   if (lineUrl) openLine.href = lineUrl;
