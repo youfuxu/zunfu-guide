@@ -70,6 +70,13 @@ jobs:
           --category "${{ steps.input.outputs.category }}"
           --slug "${{ steps.input.outputs.slug }}"
           --title "${{ steps.input.outputs.title }}"
+      - name: Validate generated draft against fixed facts
+        shell: bash
+        run: |
+          draft_file="$(git status --short --untracked-files=all -- content/drafts | head -n 1 | cut -c4-)"
+          if [[ -n "$draft_file" ]]; then
+            python tools/validate_content.py --draft "$draft_file"
+          fi
       - name: Create draft pull request
         shell: bash
         env:

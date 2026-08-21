@@ -61,6 +61,9 @@ def facts(event: dict, audience: str) -> dict:
 
 
 def skeleton(slug: str, title: str, category: str, event: dict, audience: str) -> str:
+    context = facts(event, audience)
+    product_ids = [item["id"] for item in context["products"]]
+    service_areas = context["primary_service_areas"] + context["additional_inquiry_areas"]
     return f"""---
 slug: {slug}
 title: {title}
@@ -72,6 +75,8 @@ intent: seasonal-guide
 event_id: {event['id']}
 event_year: {event['date'][:4]}
 cta: {audience}_inquiry
+products: {json.dumps(product_ids, ensure_ascii=False)}
+service_areas: {json.dumps(service_areas, ensure_ascii=False)}
 review_status: draft
 fact_checked_at:
 generated_by: deterministic-skeleton
@@ -89,7 +94,7 @@ generated_by: deterministic-skeleton
 
 ## 尊福祭祀商行可協助的方向
 
-請依 `data/catalog.yml` 的已確認品項補充文章內容，避免加入公開價格、即時庫存、配送保證或未確認的宗教功效。
+請依 `data/catalog.yml` 的已確認品項補充文章內容；價格、庫存、配送與宗教相關說法均須由人工確認，不可自行承諾。
 
 ## 詢問方式
 
@@ -105,7 +110,7 @@ def prompt_payload(context: dict, title: str, category: str, slug: str) -> str:
 
 文章欄位：slug={slug}、title={title}、category={category}。
 要求：
-1. 文章包含 YAML front matter：slug、title、seo_title、meta_description、category、audience、intent、event_id、event_year、cta、review_status: draft、fact_checked_at:
+1. 文章包含 YAML front matter：slug、title、seo_title、meta_description、category、audience、intent、event_id、event_year、cta、products、service_areas、review_status: draft、fact_checked_at:；products 與 service_areas 只能填固定資料中的 ID／名稱。
 2. 只能描述固定資料中的品項與區域；不可編造價格、庫存、交期、配送保證或宗教功效。
 3. 日期只能引用固定資料，並提醒以宮廟或商行確認為準。
 4. 結尾加入詢問表導流，讓讀者準備日期、場合、地區、品項與數量。
@@ -157,6 +162,8 @@ def main() -> int:
     category = args.category.strip() or event["category"]
     slug = args.slug.strip() or f"{event['id']}-{args.audience}-guide"
     title = args.title.strip() or f"{event['date'][:4]} {event['name']}供品準備指南"
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        raise SystemExit("slug 只能使用小寫英數字與單一連字號分隔")
     context = facts(event, args.audience)
     content = call_responses_api(prompt_payload(context, title, category, slug))
     if not content:

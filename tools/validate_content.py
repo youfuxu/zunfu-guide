@@ -19,6 +19,20 @@ FORBIDDEN = (
     "全台皆可配送", "全省配合", "現貨都有", "現貨齊全", "量大優惠", "量大可享",
     "答應你的交期", "調不到貨", "配送到府", "價格請來電", "保證靈驗", "治病",
 )
+FORBIDDEN_PATTERNS = {
+    "公開價格": r"(?:NT\$|新臺幣|台幣|售價|價格)[^\n]{0,8}\d[\d,]*\s*元?|\d[\d,]*\s*元",
+    "庫存承諾": r"(?:現貨|庫存)[^\n]{0,8}(?:充足|齊全|都有|可出貨)",
+    "配送保證": r"(?:保證|一定|皆可|全台|全省)[^\n]{0,10}(?:配送|送達)|(?:配送|送達)[^\n]{0,10}(?:保證|一定)",
+    "宗教功效承諾": r"(?:保證|一定)[^\n]{0,8}(?:靈驗|消災|治病|改運)",
+}
+DRAFT_REQUIRED = {
+    "slug", "title", "seo_title", "meta_description", "category", "audience", "intent",
+    "event_id", "event_year", "cta", "products", "service_areas", "review_status", "fact_checked_at",
+}
+TAIWAN_AREAS = {
+    "基隆", "台北", "臺北", "新北", "桃園", "新竹", "苗栗", "台中", "臺中", "彰化", "南投",
+    "雲林", "嘉義", "台南", "臺南", "高雄", "屏東", "宜蘭", "花蓮", "台東", "臺東", "澎湖", "金門", "連江",
+}
 
 
 def parse_frontmatter(raw: str) -> tuple[dict[str, Any], str]:
@@ -57,6 +71,79 @@ def legacy_meta(raw: str, stem: str) -> dict[str, Any]:
         "category": get(r"分類[*\s]*[：:]\s*(.+)"),
         "review_status": "approved",
     }
+
+
+def forbidden_claims(raw: str, label: str) -> list[str]:
+    failures = [f"{label}: 含有禁用承諾「{term}」" for term in FORBIDDEN if term in raw]
+    for name, pattern in FORBIDDEN_PATTERNS.items():
+        if re.search(pattern, raw):
+            failures.append(f"{label}: 含有{name}")
+    return failures
+
+
+def validate_draft(path: Path) -> list[str]:
+    failures: list[str] = []
+    raw = path.read_text(encoding="utf-8")
+    metadata, body = parse_frontmatter(raw)
+    label = str(path)
+    missing = sorted(key for key in DRAFT_REQUIRED if key not in metadata)
+    if missing:
+        failures.append(f"{label}: 草稿缺少欄位 {', '.join(missing)}")
+    if metadata.get("review_status") != "draft":
+        failures.append(f"{label}: AI 草稿 review_status 必須是 draft")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(metadata.get("slug", ""))):
+        failures.append(f"{label}: slug 格式不合法")
+    audiences = metadata.get("audience")
+    if not isinstance(audiences, list) or not audiences or set(audiences) - {"family", "b2b"}:
+        failures.append(f"{label}: audience 只能使用 family／b2b 陣列")
+
+    calendar = load_calendar()
+    event = next(
+        (item for item in calendar.get("events", []) if item.get("id") == metadata.get("event_id") and item.get("verified") is True),
+        None,
+    )
+    if not event:
+        failures.append(f"{label}: event_id 不在已確認日曆")
+    else:
+        dates = set(re.findall(r"\b20\d{2}-\d{2}-\d{2}\b", raw))
+        unexpected = sorted(dates - {event["date"]})
+        if unexpected:
+            failures.append(f"{label}: 含有未授權日期 {', '.join(unexpected)}")
+        if event["date"] not in dates:
+            failures.append(f"{label}: 未引用權威日期 {event['date']}")
+        if str(metadata.get("event_year")) != event["date"][:4]:
+            failures.append(f"{label}: event_year 與權威日期不一致")
+
+    catalog = load_catalog()
+    product_ids = {item.get("id") for item in catalog.get("products", []) if item.get("status") == "confirmed"}
+    products = metadata.get("products")
+    if not isinstance(products, list) or not products:
+        failures.append(f"{label}: products 必須列出至少一個已確認品項 ID")
+    else:
+        unknown_products = sorted(set(products) - product_ids)
+        if unknown_products:
+            failures.append(f"{label}: 含有未授權品項 {', '.join(unknown_products)}")
+
+    service = load_service()
+    allowed_areas = set(service.get("primary_service_areas", [])) | set(service.get("additional_inquiry_areas", []))
+    areas = metadata.get("service_areas")
+    if not isinstance(areas, list) or not areas:
+        failures.append(f"{label}: service_areas 必須列出權威資料中的服務區域")
+    else:
+        unknown_areas = sorted(set(areas) - allowed_areas)
+        if unknown_areas:
+            failures.append(f"{label}: 含有未知服務區域 {', '.join(unknown_areas)}")
+    normalized_allowed = allowed_areas | {area.replace("台", "臺") for area in allowed_areas} | {area.replace("臺", "台") for area in allowed_areas}
+    unknown_mentions = sorted(area for area in TAIWAN_AREAS - normalized_allowed if area in body)
+    if unknown_mentions:
+        failures.append(f"{label}: 內文提及未知服務區域 {', '.join(unknown_mentions)}")
+
+    if metadata.get("category") not in ALLOWED_CATEGORIES:
+        failures.append(f"{label}: 未知分類 {metadata.get('category')}")
+    if not body.strip():
+        failures.append(f"{label}: 草稿內容不可為空")
+    failures.extend(forbidden_claims(raw, label))
+    return failures
 
 
 def validate() -> list[str]:
@@ -98,9 +185,7 @@ def validate() -> list[str]:
         for product_id in metadata.get("products", []) if isinstance(metadata.get("products"), list) else []:
             if product_id not in product_ids:
                 failures.append(f"{path}: 未知品項 {product_id}")
-        for term in FORBIDDEN:
-            if term in raw:
-                failures.append(f"{path}: 含有禁用承諾「{term}」")
+        failures.extend(forbidden_claims(raw, str(path)))
         for image in re.findall(r"!\[[^]]*\]\(([^)]+)\)", body):
             if image.startswith("../assets/") and not (ROOT / "assets" / image.removeprefix("../assets/")).exists():
                 failures.append(f"{path}: 找不到圖片 {image}")
@@ -112,8 +197,9 @@ def validate() -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate 尊福 content and authoritative data")
-    parser.parse_args()
-    failures = validate()
+    parser.add_argument("--draft", type=Path)
+    args = parser.parse_args()
+    failures = validate_draft(args.draft) if args.draft else validate()
     if failures:
         print("CONTENT_VALIDATION=FAIL")
         print("\n".join(sorted(set(failures))))
