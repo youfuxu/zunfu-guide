@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "calendar_year": 2026,
+  "review_policy": "日期需由商行人工確認，宮廟公告優先於通用內容。",
+  "events": [
+    {"id": "ghost-month-opening-2026", "name": "鬼門開", "date": "2026-08-13", "category": "中元普渡", "verified": true, "source": "現有公開內容，發布前請再核對地方公告"},
+    {"id": "zhongyuan-2026", "name": "中元節", "date": "2026-08-27", "category": "中元普渡", "verified": true, "source": "現有公開內容，發布前請再核對地方公告"},
+    {"id": "ghost-month-closing-2026", "name": "鬼門關", "date": "2026-09-10", "category": "中元普渡", "verified": true, "source": "現有公開內容，發布前請再核對地方公告"},
+    {"id": "mid-autumn-2026", "name": "中秋節", "date": "2026-09-25", "category": "民俗日曆", "verified": true, "source": "現有公開內容，發布前請再核對地方公告"},
+    {"id": "double-ninth-2026", "name": "重陽節", "date": "2026-10-18", "category": "民俗日曆", "verified": true, "source": "現有公開內容，發布前請再核對地方公告"},
+    {"id": "lower-yuan-2026", "name": "下元節", "date": "2026-11-23", "category": "民俗日曆", "verified": true, "source": "現有公開內容，發布前請再核對地方公告"},
+    {"id": "winter-solstice-2026", "name": "冬至", "date": "2026-12-21", "category": "民俗日曆", "verified": true, "source": "現有公開內容，發布前請再核對地方公告"}
+  ]
+}

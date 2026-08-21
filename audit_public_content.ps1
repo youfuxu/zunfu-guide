@@ -10,7 +10,9 @@ $scanPaths = @(
   (Join-Path $Root 'zhushou.html'),
   (Join-Path $Root 'zhongyuan.html'),
   (Join-Path $Root 'miaohui.html'),
-  (Join-Path $Root 'liyi.html')
+  (Join-Path $Root 'liyi.html'),
+  (Join-Path $Root 'inquiry.html'),
+  (Join-Path $Root 'b2b.html')
 )
 $files = @()
 foreach ($scanPath in $scanPaths) {
@@ -62,7 +64,7 @@ foreach ($file in $files) {
 }
 
 $publicHtml = @($files | Where-Object { $_.Extension -ieq '.html' })
-$expectedBase = 'https://youfuxu.github.io/zunfu-guide'
+$expectedBase = 'https://zun-fu.com'
 foreach ($file in $publicHtml) {
   $html = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
   $canonicalMatches = [regex]::Matches($html, '<link(?=[^>]*\brel\s*=\s*["'']canonical["''])[^>]*\bhref\s*=\s*["'']([^"'']+)["'']', 'IgnoreCase')

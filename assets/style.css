@@ -94,3 +94,25 @@ footer a{color:var(--red);text-decoration:none}
 footer strong{color:var(--ink)}
 
 .more-link{font-size:20px;font-weight:500;margin-left:auto}
+
+/* 詢問入口 */
+.form-page{padding:38px 0 10px}
+.form-note{background:var(--note-bg);border:1px solid #EFE3C6;border-radius:8px;padding:18px 22px;margin-bottom:24px;color:var(--ink);font-size:20.5px;line-height:1.8}
+.inquiry-form,.message-result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 30px;margin-bottom:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}
+.inquiry-form label{display:block;color:var(--ink);font-weight:700;font-size:20.5px;line-height:1.7}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea,.message-result textarea{display:block;width:100%;margin-top:7px;border:1px solid #CDBFAF;border-radius:7px;background:#FFFCF7;color:var(--body);font:inherit;font-size:20.5px;padding:10px 12px;line-height:1.6}
+.inquiry-form textarea{resize:vertical}
+.inquiry-form input:focus,.inquiry-form select:focus,.inquiry-form textarea:focus{outline:3px solid rgba(184,134,47,.2);border-color:var(--gold)}
+.inquiry-form>label:not(.consent){margin-top:20px}
+.consent{display:flex!important;align-items:flex-start;gap:10px;margin-top:22px!important;font-weight:400!important}
+.consent input{width:22px;margin-top:5px;flex:none}
+.form-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:24px}
+.form-actions button,.cta-button,.secondary-button{display:inline-block;border:0;border-radius:8px;padding:12px 20px;background:var(--gold);color:#fff;font:inherit;font-size:20.5px;font-weight:800;text-decoration:none;cursor:pointer;line-height:1.5}
+.form-actions button:hover,.cta-button:hover{background:#9A6E22;color:#fff}
+.secondary-button{background:var(--gold-soft);border:1px solid var(--gold);color:var(--red)}
+.secondary-button:hover{background:#F4E5C7;color:var(--red-dark)}
+.message-result[hidden]{display:none}
+.message-result h2{font-size:28px;color:var(--red);margin-bottom:10px}
+.message-result p{font-size:20.5px;color:var(--muted);margin-bottom:15px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.inquiry-form,.message-result{padding:22px}.form-actions>*{width:100%;text-align:center}}
