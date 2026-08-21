@@ -1,0 +1,29 @@
+name: Validate site
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Validate authoritative data and content
+        run: python tools/validate_content.py
+      - name: Build static site
+        run: python build.py
+      - name: Run site tests
+        run: python -m unittest discover -s tests -v
+      - name: Check exported links and assets
+        run: |
+          python tools/export_site.py
+          python tools/check_public_site.py
