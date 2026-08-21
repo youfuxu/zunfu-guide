@@ -16,11 +16,11 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="topbar"><div class="wrap"><a href="index.html" class="logo" style="display:flex;align-items:center;gap:10px"><img src="assets/logo.jpg" alt="尊福祭祀商行" style="height:42px;width:auto;vertical-align:middle"><span>尊福祭祀商行</span></a><div class="topnav"><a href="rili.html">民俗日曆</a><a href="zhushou.html">神明祝壽供品</a><a href="zhongyuan.html">中元普渡</a><a href="miaohui.html">禮籃與合作</a><a href="liyi.html">禮儀紙紮</a><a href="inquiry.html">詢價</a></div></div></div>
+<div class="topbar"><div class="wrap"><a href="index.html" class="logo" style="display:flex;align-items:center;gap:10px"><img src="assets/logo.jpg" alt="尊福祭祀商行" style="height:42px;width:auto;vertical-align:middle"><span>尊福祭祀商行</span></a><div class="topnav"><a class="nav-inquiry" href="inquiry.html">詢價</a><a href="rili.html">民俗日曆</a><a href="zhushou.html">神明祝壽供品</a><a href="zhongyuan.html">中元普渡</a><a href="miaohui.html">禮籃與合作</a><a href="liyi.html">禮儀紙紮</a></div></div></div>
 <div class="hero"><div class="wrap"><h1>家庭祭祀供品詢問</h1><p>先整理使用場合、日期、地區、品項與數量，再把完整訊息交給尊福祭祀商行確認。</p></div></div>
 <main class="form-page"><div class="wrap">
   <div class="form-note"><strong>資料只會在你的瀏覽器整理成 LINE 訊息。</strong><br>本站不會保存姓名、電話、地址或詢問內容。</div>
-  <form id="inquiry-form" class="inquiry-form" data-inquiry-form data-default-audience="family" data-line-url="https://line.me/R/ti/p/@269ogrwo">
+  <form id="inquiry-form" class="inquiry-form" data-inquiry-form data-default-audience="family" data-line-url="https://line.me/R/ti/p/@269ogrwo" data-line-id="@269ogrwo">
     <div class="form-grid">
       <label>詢問類型<select name="audience" required>
         <option value="family" selected>家庭／個人</option>
@@ -43,7 +43,7 @@
     <label class="consent"><input type="checkbox" name="consent" required> 我了解資料只會在本頁組成訊息，不會送到本站資料庫。</label>
     <div class="form-actions"><button type="submit">產生 LINE 詢問訊息</button><a class="secondary-button" href="https://line.me/R/ti/p/@269ogrwo" target="_blank" rel="noopener" data-track="click_line">直接開啟官方 LINE</a></div>
   </form>
-  <section id="message-result" class="message-result" hidden>
+  <section id="message-result" class="message-result" aria-live="polite" hidden>
     <h2>你的詢問訊息</h2><p>請複製後開啟官方 LINE 傳送；送出前可再補充照片或尺寸。</p>
     <textarea id="generated-message" readonly rows="10"></textarea>
     <div class="form-actions"><button type="button" id="copy-message">複製訊息</button><a id="open-line" class="secondary-button" href="https://line.me/R/ti/p/@269ogrwo" target="_blank" rel="noopener" data-track="click_line">開啟官方 LINE</a></div>

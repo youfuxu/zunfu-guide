@@ -12,7 +12,7 @@ import json
 import os
 import re
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 import sys
 
@@ -22,11 +22,23 @@ sys.path.insert(0, str(ROOT / "tools"))
 from site_data import load_calendar, load_catalog, load_service  # noqa: E402
 
 
-def find_event(event_id: str) -> dict:
-    for event in load_calendar().get("events", []):
-        if event.get("id") == event_id:
-            return event
-    raise SystemExit(f"找不到已確認的 event_id：{event_id}")
+def find_event(event_id: str, as_of: date | None = None) -> dict | None:
+    events = load_calendar().get("events", [])
+    if event_id != "next":
+        for event in events:
+            if event.get("id") == event_id and event.get("verified") is True:
+                return event
+        raise SystemExit(f"找不到已確認的 event_id：{event_id}")
+
+    reference = as_of or date.today()
+    earliest = reference + timedelta(weeks=4)
+    latest = reference + timedelta(weeks=8)
+    verified = sorted(
+        (event for event in events if event.get("verified") is True and date.fromisoformat(event["date"]) >= earliest),
+        key=lambda event: event["date"],
+    )
+    in_window = [event for event in verified if date.fromisoformat(event["date"]) <= latest]
+    return (in_window or verified or [None])[0]
 
 
 def facts(event: dict, audience: str) -> dict:
@@ -130,24 +142,30 @@ def call_responses_api(prompt: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate a review-only content draft")
-    parser.add_argument("--event-id", required=True)
+    parser.add_argument("--event-id", default="next")
     parser.add_argument("--audience", choices=("family", "b2b"), default="family")
-    parser.add_argument("--category", required=True)
-    parser.add_argument("--slug", required=True)
-    parser.add_argument("--title", required=True)
+    parser.add_argument("--category", default="")
+    parser.add_argument("--slug", default="")
+    parser.add_argument("--title", default="")
     parser.add_argument("--output")
     args = parser.parse_args()
 
     event = find_event(args.event_id)
+    if event is None:
+        print("DRAFT_SKIPPED=no-upcoming-verified-event")
+        return 0
+    category = args.category.strip() or event["category"]
+    slug = args.slug.strip() or f"{event['id']}-{args.audience}-guide"
+    title = args.title.strip() or f"{event['date'][:4]} {event['name']}供品準備指南"
     context = facts(event, args.audience)
-    content = call_responses_api(prompt_payload(context, args.title, args.category, args.slug))
+    content = call_responses_api(prompt_payload(context, title, category, slug))
     if not content:
-        content = skeleton(args.slug, args.title, args.category, event, args.audience)
+        content = skeleton(slug, title, category, event, args.audience)
         generated_by = "deterministic-skeleton"
     else:
         generated_by = "openai-responses-draft"
         content = re.sub(r"^```(?:markdown)?\s*|\s*```$", "", content.strip(), flags=re.IGNORECASE)
-    output = Path(args.output) if args.output else ROOT / "content" / "drafts" / f"{args.slug}.md"
+    output = Path(args.output) if args.output else ROOT / "content" / "drafts" / f"{slug}.md"
     output.parent.mkdir(parents=True, exist_ok=True)
     if "generated_by:" not in content:
         content = content.replace("review_status: draft", f"review_status: draft\ngenerated_by: {generated_by}", 1)

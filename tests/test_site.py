@@ -34,6 +34,8 @@ class SiteBuildTests(unittest.TestCase):
         for field in ("audience", "occasion", "date", "location", "product", "quantity", "contact", "phone", "notes", "consent"):
             self.assertIn(f'name="{field}"', html)
         self.assertIn("本站不會保存", html)
+        self.assertIn('data-line-id="@269ogrwo"', html)
+        self.assertIn('aria-live="polite"', html)
         self.assertIn('track("generate_line_message")', (ROOT / "assets" / "inquiry.js").read_text(encoding="utf-8"))
         self.assertNotIn("fetch(", html)
 
@@ -48,8 +50,19 @@ class SiteBuildTests(unittest.TestCase):
         self.assertIn('track("generate_line_message")', script)
         self.assertIn('track("view_product")', script)
         self.assertIn('track("submit_b2b_inquiry")', script)
+        self.assertIn("https://line.me/R/oaMessage/", script)
+        self.assertIn("encodeURIComponent(message)", script)
+        self.assertIn('family: "家庭／個人"', script)
         self.assertNotIn('track("' + '" + value(', script)
         self.assertNotIn("fetch(", script)
+
+    def test_public_export_excludes_sources_and_private_form_data(self):
+        subprocess.run([sys.executable, "tools/export_site.py"], cwd=ROOT, check=True, capture_output=True, text=True)
+        public = ROOT / "_site"
+        for name in ("index.html", "inquiry.html", "b2b.html", "sitemap.xml", "robots.txt", ".nojekyll"):
+            self.assertTrue((public / name).exists(), name)
+        for name in ("content", "data", "tests", "tools", ".github"):
+            self.assertFalse((public / name).exists(), name)
 
 
 if __name__ == "__main__":

@@ -21,7 +21,16 @@
   var copyButton = document.getElementById("copy-message");
   var openLine = document.getElementById("open-line");
   var lineUrl = form.getAttribute("data-line-url");
+  var lineId = form.getAttribute("data-line-id");
   var productField = form.elements.product;
+  var audienceField = form.elements.audience;
+  var audienceLabels = {
+    family: "家庭／個人",
+    temple: "宮廟",
+    funeral: "禮儀社",
+    florist: "花坊",
+    business: "企業／社區"
+  };
 
   function value(name) {
     var field = form.elements[name];
@@ -31,7 +40,7 @@
   function buildMessage() {
     var lines = [
       "【尊福祭祀商行詢問】",
-      "詢問類型：" + value("audience"),
+      "詢問類型：" + (audienceLabels[value("audience")] || value("audience")),
       "使用場合：" + value("occasion"),
       "預計使用日期：" + value("date"),
       "服務地區：" + value("location"),
@@ -45,11 +54,26 @@
     return lines.join("\n");
   }
 
+  function officialAccountMessageUrl(message) {
+    if (!lineId) return lineUrl;
+    return "https://line.me/R/oaMessage/" + encodeURIComponent(lineId) + "/?" + encodeURIComponent(message);
+  }
+
+  function applyAudienceFromUrl() {
+    if (!audienceField || typeof URLSearchParams === "undefined") return;
+    var requested = new URLSearchParams(window.location.search).get("audience");
+    if (requested === "b2b") requested = "temple";
+    if (requested && audienceLabels[requested]) audienceField.value = requested;
+  }
+
+  applyAudienceFromUrl();
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
     var message = buildMessage();
     messageBox.value = message;
+    openLine.href = officialAccountMessageUrl(message);
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "start" });
     track("generate_line_message");

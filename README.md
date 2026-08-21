@@ -27,10 +27,11 @@ AI 草稿只能引用上述資料，不能自行生成價格、庫存、配送�
 python tools/validate_content.py
 python build.py
 python -m unittest discover -s tests -v
+python tools/export_site.py
 python tools/generate_draft.py --event-id zhongyuan-2026 --audience family --category 中元普渡 --slug zhongyuan-2026-draft --title "2026 中元普渡供品準備指南"
 ```
 
-草稿會寫入 `content/drafts/`，建置時不會發布。設定 `OPENAI_API_KEY` 後，草稿工具會呼叫 Responses API；沒有 key 時會產生可供人工補寫的安全骨架。
+草稿會寫入 `content/drafts/`，建置時不會發布。省略參數或使用 `--event-id next` 時，工具會優先挑選 4–8 週後、已人工確認的節令。設定 `OPENAI_API_KEY` 後，草稿工具會呼叫 Responses API；沒有 key 時會產生可供人工補寫的安全骨架。`export_site.py` 只把公開網頁與前端資產組裝到 `_site/`。
 
 ### GitHub Actions
 

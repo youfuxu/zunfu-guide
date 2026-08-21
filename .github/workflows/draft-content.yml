@@ -53,11 +53,11 @@ jobs:
             echo "slug=${{ inputs.slug }}" >> "$GITHUB_OUTPUT"
             echo "title=${{ inputs.title }}" >> "$GITHUB_OUTPUT"
           else
-            echo "event_id=zhongyuan-2026" >> "$GITHUB_OUTPUT"
+            echo "event_id=next" >> "$GITHUB_OUTPUT"
             echo "audience=family" >> "$GITHUB_OUTPUT"
-            echo "category=中元普渡" >> "$GITHUB_OUTPUT"
-            echo "slug=weekly-seasonal-draft" >> "$GITHUB_OUTPUT"
-            echo "title=節令祭祀供品準備指南" >> "$GITHUB_OUTPUT"
+            echo "category=" >> "$GITHUB_OUTPUT"
+            echo "slug=" >> "$GITHUB_OUTPUT"
+            echo "title=" >> "$GITHUB_OUTPUT"
           fi
       - name: Generate draft
         env:
@@ -74,17 +74,22 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          DRAFT_SLUG: ${{ steps.input.outputs.slug }}
         run: |
-          if git diff --quiet -- content/drafts; then
+          draft_file="$(git status --short --untracked-files=all -- content/drafts | head -n 1 | cut -c4-)"
+          if [[ -z "$draft_file" ]]; then
             echo "No draft changes were generated."
             exit 0
           fi
-          branch="automation/draft-${DRAFT_SLUG}-${GITHUB_RUN_ID}"
+          draft_slug="$(basename "$draft_file" .md)"
+          if gh pr list --state open --limit 100 --json title --jq '.[].title' | grep -Fxq -- "content: review draft ${draft_slug}"; then
+            echo "An open review PR already exists for ${draft_slug}; skipping duplicate."
+            exit 0
+          fi
+          branch="automation/draft-${draft_slug}-${GITHUB_RUN_ID}"
           git switch -c "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/drafts
-          git commit -m "content: add review-only draft ${DRAFT_SLUG}"
+          git commit -m "content: add review-only draft ${draft_slug}"
           git push --set-upstream origin "$branch"
-          gh pr create --base main --head "$branch" --draft --title "content: review draft ${DRAFT_SLUG}" --body "Automated review-only draft. Confirm dates, products, service areas, and CTA before moving content into the published directory."
+          gh pr create --base main --head "$branch" --draft --title "content: review draft ${draft_slug}" --body "Automated review-only draft. Confirm dates, products, service areas, and CTA before moving content into the published directory."

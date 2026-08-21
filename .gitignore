@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+_site/
 .DS_Store
 
 # shell 誤產生的垃圾檔

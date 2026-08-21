@@ -15,9 +15,11 @@ a:hover{color:var(--red-dark)}
 .topbar{background:var(--card);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:20}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:900;font-size:21px;color:var(--red);letter-spacing:.06em;text-decoration:none;font-family:'Noto Serif TC',serif}
+.topnav{display:flex;align-items:center;white-space:nowrap}
 .topnav a{color:var(--body);font-size:20px;font-weight:600;margin-left:18px;text-decoration:none}
+.topnav .nav-inquiry{color:var(--red);font-weight:900}
 .topnav a:hover{color:var(--red)}
-@media(max-width:600px){.topnav a{margin-left:10px;font-size:20px}.logo span{font-size:20px}}
+@media(max-width:600px){.topbar .wrap{height:auto;min-height:64px;gap:12px}.topnav{overflow-x:auto;padding:10px 0;scrollbar-width:thin}.topnav a{margin-left:12px;font-size:20px}.logo{flex:none}.logo span{display:none}}
 
 /* 文章 */
 article{background:var(--card);margin:28px auto;padding:48px 0;border-radius:10px;border-top:4px solid var(--red)}
@@ -76,6 +78,7 @@ blockquote p{margin:0}
 .hero h1{font-size:42px;border:none;color:var(--red)}
 .hero .sub{font-size:20px;color:var(--gold);font-weight:700;letter-spacing:.1em;margin-top:6px}
 .hero p{font-size:20.5px;color:var(--body);max-width:600px;margin:18px auto 0;line-height:1.95}
+@media(max-width:600px){.hero h1{font-size:34px;line-height:1.35}}
 .section-title{font-size:27px;font-weight:800;color:var(--red);margin:48px 0 6px;display:flex;align-items:center;gap:9px}
 .section-title .bar{width:6px;height:27px;background:var(--gold);border-radius:2px;display:inline-block}
 .section-sub{color:var(--muted);font-size:20px;margin-bottom:18px}

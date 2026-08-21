@@ -108,6 +108,7 @@ GA_MEASUREMENT_ID = os.getenv("GA_MEASUREMENT_ID", "").strip()
 
 TEL1, TEL2 = SERVICE["phones"]
 LINE_URL = SERVICE["official_line_url"]
+LINE_ID = SERVICE["official_line_id"]
 WEB = SERVICE["website"]
 ADDR = SERVICE["address"]
 SERVICE_HOURS_NOTICE = SERVICE["service_notice"]
@@ -151,7 +152,7 @@ def topbar(prefix):
             f'<a href="{prefix}index.html" class="logo" style="display:flex;align-items:center;gap:10px">'
             f'<img src="{prefix}assets/logo.jpg" alt="尊福祭祀商行" style="height:42px;width:auto;vertical-align:middle">'
             f'<span>尊福祭祀商行</span></a>'
-            f'<div class="topnav">{nav}<a href="{prefix}inquiry.html">詢價</a></div></div></div>')
+            f'<div class="topnav"><a class="nav-inquiry" href="{prefix}inquiry.html">詢價</a>{nav}</div></div></div>')
 
 
 def cta_block(audience="family", prefix=""):
@@ -326,7 +327,7 @@ def inquiry_page(audience="family"):
     return f"""<div class="hero"><div class="wrap"><h1>{title}</h1><p>{intro}</p></div></div>
 <main class="form-page"><div class="wrap">
   <div class="form-note"><strong>資料只會在你的瀏覽器整理成 LINE 訊息。</strong><br>本站不會保存姓名、電話、地址或詢問內容。</div>
-  <form id="inquiry-form" class="inquiry-form" data-inquiry-form data-default-audience="{default}" data-line-url="{html.escape(LINE_URL, quote=True)}">
+  <form id="inquiry-form" class="inquiry-form" data-inquiry-form data-default-audience="{default}" data-line-url="{html.escape(LINE_URL, quote=True)}" data-line-id="{html.escape(LINE_ID, quote=True)}">
     <div class="form-grid">
       <label>詢問類型<select name="audience" required>
         <option value="family"{' selected' if default == 'family' else ''}>家庭／個人</option>
@@ -349,7 +350,7 @@ def inquiry_page(audience="family"):
     <label class="consent"><input type="checkbox" name="consent" required> 我了解資料只會在本頁組成訊息，不會送到本站資料庫。</label>
     <div class="form-actions"><button type="submit">產生 LINE 詢問訊息</button><a class="secondary-button" href="{html.escape(LINE_URL, quote=True)}" target="_blank" rel="noopener" data-track="click_line">直接開啟官方 LINE</a></div>
   </form>
-  <section id="message-result" class="message-result" hidden>
+  <section id="message-result" class="message-result" aria-live="polite" hidden>
     <h2>你的詢問訊息</h2><p>請複製後開啟官方 LINE 傳送；送出前可再補充照片或尺寸。</p>
     <textarea id="generated-message" readonly rows="10"></textarea>
     <div class="form-actions"><button type="button" id="copy-message">複製訊息</button><a id="open-line" class="secondary-button" href="{html.escape(LINE_URL, quote=True)}" target="_blank" rel="noopener" data-track="click_line">開啟官方 LINE</a></div>
